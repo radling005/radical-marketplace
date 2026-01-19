@@ -1,11 +1,14 @@
 {
   "name": "radical-marketplace",
-  "version": "1.0.0",
-  "description": "Jack's plugin marketplace for Claude Code",
+  "owner": {
+    "name": "radling005"
+  },
   "plugins": [
     {
       "name": "birth-ralph",
-      "path": "./plugins/birth-ralph"
+      "source": "./plugins/birth-ralph",
+      "description": "Semi-automated autonomous development framework with spec/plan/build workflow",
+      "version": "1.0.0"
     }
   ]
 }

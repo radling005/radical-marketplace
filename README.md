@@ -21,11 +21,12 @@ Semi-automated autonomous development framework. Sets up the ralph spec/plan/bui
 ```
 
 **Commands:**
-- `/birth-ralph install` - Set up ralph in your project
-- `/birth-ralph assess` - Check project readiness
-- `/birth-ralph setup` - Interactive gap-filling
-- `/birth-ralph roadmap` - Create project roadmap
-- `/birth-ralph run` - Show loop instructions
+- `/birth-ralph:install` - Set up ralph in your project
+- `/birth-ralph:assess` - Check project readiness
+- `/birth-ralph:setup` - Interactive gap-filling
+- `/birth-ralph:roadmap` - Create project roadmap
+- `/birth-ralph:run` - Show loop instructions
+- `/birth-ralph:update` - Update installed files to latest
 
 [Read more](./plugins/birth-ralph/README.md)
 

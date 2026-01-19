@@ -23,11 +23,12 @@ The workflow runs in a loop: Claude works on a task, notifies you when done, you
 
 | Command | Description |
 |---------|-------------|
-| `/birth-ralph install` | Set up ralph infrastructure in your project |
-| `/birth-ralph assess` | Check project readiness for ralph workflow |
-| `/birth-ralph setup` | Interactive setup to fill gaps |
-| `/birth-ralph roadmap` | Create/scaffold your project roadmap |
-| `/birth-ralph run` | Show instructions for running the loop |
+| `/birth-ralph:install` | Set up ralph infrastructure in your project |
+| `/birth-ralph:assess` | Check project readiness for ralph workflow |
+| `/birth-ralph:setup` | Interactive setup to fill gaps |
+| `/birth-ralph:roadmap` | Create/scaffold your project roadmap |
+| `/birth-ralph:run` | Show instructions for running the loop |
+| `/birth-ralph:update` | Update installed ralph files to latest version |
 
 ## Quick Start
 
@@ -35,12 +36,12 @@ The workflow runs in a loop: Claude works on a task, notifies you when done, you
 
 2. **Set up your project:**
    ```
-   /birth-ralph install
+   /birth-ralph:install
    ```
 
 3. **Create your roadmap:**
    ```
-   /birth-ralph roadmap
+   /birth-ralph:roadmap
    ```
 
 4. **Run the loop** (in a new terminal):
@@ -63,7 +64,8 @@ your-project/
 │       ├── PROMPT_spec.md     # Spec mode instructions
 │       ├── PROMPT_plan.md     # Plan mode instructions
 │       ├── PROMPT_build.md    # Build mode instructions
-│       └── AGENTS.md          # Project commands (grows over time)
+│       ├── AGENTS.md          # Project commands (grows over time)
+│       └── VERSION            # Tracks installed version
 ├── docs/
 │   ├── roadmap.md             # Your project roadmap
 │   ├── roadmap-support/       # Detailed phase breakdowns

@@ -44,6 +44,7 @@ Copy these files from the plugin resources:
 - `.claude/ralph/PROMPT_plan.md`
 - `.claude/ralph/PROMPT_build.md`
 - `.claude/ralph/AGENTS.md` (from AGENTS.template.md)
+- `.claude/ralph/VERSION` - Version tracker for updates
 
 The plugin resources are located at: `$PLUGIN_DIR/resources/ralph/`
 
