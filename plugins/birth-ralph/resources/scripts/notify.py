@@ -10,6 +10,10 @@ import subprocess
 
 def notify_windows(title: str, message: str):
     """Windows toast notification using PowerShell."""
+    # Escape special characters for PowerShell
+    title = title.replace('"', '`"').replace('$', '`$')
+    message = message.replace('"', '`"').replace('$', '`$')
+
     ps_script = f'''
 [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
 [Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null
@@ -40,6 +44,9 @@ $toast.ExpirationTime = [DateTimeOffset]::Now.AddSeconds(1)
 
 def notify_macos(title: str, message: str):
     """macOS notification using osascript."""
+    # Escape for AppleScript
+    title = title.replace('\\', '\\\\').replace('"', '\\"')
+    message = message.replace('\\', '\\\\').replace('"', '\\"')
     script = f'display notification "{message}" with title "{title}"'
     subprocess.run(["osascript", "-e", script], capture_output=True)
 
