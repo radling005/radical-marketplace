@@ -61,13 +61,54 @@ Create all the following files in the project. If a file already exists, follow 
 
 ## 1. Settings: `.claude/settings.json`
 
-**If file does not exist:** Create it with this content.
-
-**If file exists:** Merge the `Stop` hook into the existing `hooks` object. Do not overwrite other hooks.
+**If file does not exist:** Create it with this content:
 
 ```json
 {
   "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/scripts/notify.py"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+**If file exists:** Follow this merge procedure carefully:
+
+1. Read and parse the existing `.claude/settings.json`
+2. Check if a `hooks` object exists:
+   - If no `hooks` key: add `"hooks": {}` to the object
+3. Check if a `Stop` key exists in `hooks`:
+   - If no `Stop` key: add the entire Stop hook array shown above
+   - If `Stop` exists: check if our notify command is already present by searching for `"python .claude/scripts/notify.py"` in the Stop array
+     - If already present: skip (don't duplicate)
+     - If not present: append our hook object to the existing Stop array
+4. Preserve ALL other keys in settings.json (permissions, allowedTools, etc.)
+5. Preserve ALL other hooks (PreToolUse, PostToolUse, etc.)
+
+**Example merge - existing file:**
+```json
+{
+  "permissions": { "allow": ["Bash"] },
+  "hooks": {
+    "PreToolUse": [{ "hooks": [{ "type": "command", "command": "echo pre" }] }]
+  }
+}
+```
+
+**After merge:**
+```json
+{
+  "permissions": { "allow": ["Bash"] },
+  "hooks": {
+    "PreToolUse": [{ "hooks": [{ "type": "command", "command": "echo pre" }] }],
     "Stop": [
       {
         "hooks": [

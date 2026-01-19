@@ -169,25 +169,37 @@ If install keeps failing, create files manually by copying content from the inst
 
 **Symptoms:** Install overwrote your existing hooks
 
-**Fix:**
-The install command should merge hooks, not replace. If your hooks were lost:
+**Prevention:**
+The install command now has explicit merge instructions. Running `/birth-ralph:install` should:
+- Preserve all existing keys (permissions, allowedTools, etc.)
+- Preserve all existing hooks (PreToolUse, PostToolUse, etc.)
+- Only add the Stop hook if not already present
+
+**If your hooks were lost:**
 
 1. Check git history: `git diff HEAD~1 .claude/settings.json`
-2. Restore and manually merge:
+2. Restore previous version:
    ```bash
    git checkout HEAD~1 -- .claude/settings.json
    ```
-   Then manually add the Stop hook.
-
-**Proper structure for multiple hooks:**
-```json
-{
-  "hooks": {
-    "Stop": [...],
-    "YourOtherHook": [...]
-  }
-}
-```
+3. Manually add the Stop hook to your restored file:
+   ```json
+   {
+     "hooks": {
+       "YourExistingHook": [...],
+       "Stop": [
+         {
+           "hooks": [
+             {
+               "type": "command",
+               "command": "python .claude/scripts/notify.py"
+             }
+           ]
+         }
+       ]
+     }
+   }
+   ```
 
 ---
 
