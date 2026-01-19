@@ -13,7 +13,8 @@
     "commands/setup.md",
     "commands/roadmap.md",
     "commands/run.md",
-    "commands/update.md"
+    "commands/update.md",
+    "commands/troubleshoot.md"
   ],
   "resources": {
     "scripts": "resources/scripts",

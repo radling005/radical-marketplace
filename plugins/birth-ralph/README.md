@@ -29,6 +29,7 @@ The workflow runs in a loop: Claude works on a task, notifies you when done, you
 | `/birth-ralph:roadmap` | Create/scaffold your project roadmap |
 | `/birth-ralph:run` | Show instructions for running the loop |
 | `/birth-ralph:update` | Update installed ralph files to latest version |
+| `/birth-ralph:troubleshoot` | Diagnose and fix common issues |
 
 ## Quick Start
 

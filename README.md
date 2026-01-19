@@ -27,6 +27,7 @@ Semi-automated autonomous development framework. Sets up the ralph spec/plan/bui
 - `/birth-ralph:roadmap` - Create project roadmap
 - `/birth-ralph:run` - Show loop instructions
 - `/birth-ralph:update` - Update installed files to latest
+- `/birth-ralph:troubleshoot` - Diagnose and fix issues
 
 [Read more](./plugins/birth-ralph/README.md)
 
