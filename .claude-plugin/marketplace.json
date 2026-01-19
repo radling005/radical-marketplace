@@ -1,0 +1,11 @@
+{
+  "name": "radical-marketplace",
+  "version": "1.0.0",
+  "description": "Jack's plugin marketplace for Claude Code",
+  "plugins": [
+    {
+      "name": "birth-ralph",
+      "path": "./plugins/birth-ralph"
+    }
+  ]
+}

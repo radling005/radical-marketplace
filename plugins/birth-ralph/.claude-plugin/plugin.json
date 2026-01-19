@@ -1,0 +1,18 @@
+{
+  "name": "birth-ralph",
+  "version": "1.0.0",
+  "description": "Semi-automated autonomous development framework. Brings ralph to life in your project with structured spec/plan/build workflow loops.",
+  "author": "Jack",
+  "commands": [
+    "commands/install.md",
+    "commands/assess.md",
+    "commands/setup.md",
+    "commands/roadmap.md",
+    "commands/run.md"
+  ],
+  "resources": {
+    "scripts": "resources/scripts",
+    "ralph": "resources/ralph",
+    "docs": "resources/docs"
+  }
+}
