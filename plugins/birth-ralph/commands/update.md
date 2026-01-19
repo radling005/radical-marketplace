@@ -122,6 +122,7 @@ Options:
 Requires: .claude/settings.json with Stop hook configured
 """
 
+import json
 import shutil
 import subprocess
 import sys
@@ -166,6 +167,77 @@ def print_iteration(num: int, max_iter: int | None):
     print(f"  {Colors.MAGENTA}|  {label:<36}  |{Colors.RESET}")
     print(f"  {Colors.MAGENTA}+{'-' * 40}+{Colors.RESET}")
     print()
+
+
+def preflight_checks(project_dir: Path) -> bool:
+    """
+    Run pre-flight checks before starting the loop.
+    Returns True if all checks pass, False otherwise.
+    """
+    print_status("Running pre-flight checks...", Colors.WHITE)
+    errors = []
+    warnings = []
+
+    # Check Python version
+    if sys.version_info < (3, 10):
+        errors.append(f"Python 3.10+ required, found {sys.version_info.major}.{sys.version_info.minor}")
+
+    # Check git is available
+    git_result = subprocess.run(["git", "--version"], capture_output=True, text=True)
+    if git_result.returncode != 0:
+        errors.append("Git not found. Install git to use ralph loop.")
+    else:
+        # Check git remote exists
+        remote_result = subprocess.run(
+            ["git", "remote", "-v"],
+            capture_output=True,
+            text=True,
+            cwd=project_dir
+        )
+        if not remote_result.stdout.strip():
+            warnings.append("No git remote configured. Pushes will fail until you add one.")
+
+    # Check claude CLI is available
+    claude_cmd = shutil.which("claude")
+    if not claude_cmd and sys.platform == "win32":
+        for path in [r"C:\nvm4w\nodejs\claude.cmd", r"C:\nvm4w\nodejs\claude"]:
+            if Path(path).exists():
+                claude_cmd = path
+                break
+    if not claude_cmd:
+        errors.append("Claude CLI not found. Install with: npm install -g @anthropic-ai/claude-code")
+
+    # Check settings.json has Stop hook
+    settings_path = project_dir / ".claude" / "settings.json"
+    if not settings_path.exists():
+        warnings.append("No .claude/settings.json found. Stop hook notifications won't work.")
+    else:
+        try:
+            with open(settings_path) as f:
+                settings = json.load(f)
+            if "hooks" not in settings or "Stop" not in settings.get("hooks", {}):
+                warnings.append("Stop hook not configured in settings.json. Notifications won't work.")
+        except (json.JSONDecodeError, IOError) as e:
+            warnings.append(f"Could not read settings.json: {e}")
+
+    # Report results
+    if errors:
+        print()
+        print(f"  {Colors.RED}Pre-flight checks FAILED:{Colors.RESET}")
+        for error in errors:
+            print(f"  {Colors.RED}  - {error}{Colors.RESET}")
+        print()
+        return False
+
+    if warnings:
+        print()
+        print(f"  {Colors.YELLOW}Warnings:{Colors.RESET}")
+        for warning in warnings:
+            print(f"  {Colors.YELLOW}  - {warning}{Colors.RESET}")
+        print()
+
+    print_status("Pre-flight checks passed", Colors.GREEN)
+    return True
 
 
 def run_iteration(prompt_file: str, mode: str, project_dir: Path, optimize_usage: bool = False) -> bool:
@@ -320,6 +392,10 @@ def main():
     # Setup paths - ralph files now live in .claude/ralph/
     script_dir = Path(__file__).parent
     project_dir = script_dir.parent.parent  # .claude/scripts/ -> project root
+
+    # Run pre-flight checks
+    if not preflight_checks(project_dir):
+        sys.exit(1)
 
     prompt_file = {
         "spec": "PROMPT_spec.md",
